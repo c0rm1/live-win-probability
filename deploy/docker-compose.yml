@@ -1,0 +1,16 @@
+# Local stack: the scorer reads the play stream and writes Redis; the API reads Redis (read-through to Postgres on a miss).
+services:
+  redpanda:            # Kafka-compatible event log
+    image: redpandadata/redpanda:latest
+    command: redpanda start --smp 1 --overprovisioned --kafka-addr 0.0.0.0:9092
+  cache-0: {image: redis:7}
+  cache-1: {image: redis:7}
+  cache-2: {image: redis:7}
+  scorer:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    environment: {ROLE: scorer, BROKERS: "redpanda:9092", CACHE_SHARDS: "cache-0,cache-1,cache-2"}
+    depends_on: [redpanda, cache-0, cache-1, cache-2]
+  api:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    environment: {ROLE: api, CACHE_SHARDS: "cache-0,cache-1,cache-2"}
+    ports: ["8080:8080"]

@@ -1,0 +1,59 @@
+{
+  "plays_train": 342024,
+  "plays_test": 38061,
+  "games_test": 284,
+  "test": {
+    "logistic": {
+      "log_loss": 0.4746603843285963,
+      "brier": 0.15841629485288417,
+      "ece": 0.01850253784996818
+    },
+    "gradient boosting": {
+      "log_loss": 0.4868043155554149,
+      "brier": 0.16195886209609034,
+      "ece": 0.035095100703028036
+    },
+    "nflverse wp (benchmark)": {
+      "log_loss": 0.5041827696784109,
+      "brier": 0.17102911678358357,
+      "ece": 0.015604014419019189
+    }
+  },
+  "brier_by_quarter": {
+    "Q1": 0.2063182792826203,
+    "Q2": 0.18375249682545072,
+    "Q3": 0.15226487723702833,
+    "Q4": 0.11312192865998869
+  },
+  "live": {
+    "games": [
+      "2025_17_DAL_WAS",
+      "2025_17_DEN_KC",
+      "2025_17_DET_MIN"
+    ],
+    "events": 390,
+    "api_requests": 7800,
+    "score_p50_ms_per_play": 2.5187019998611504,
+    "score_p99_ms_per_play": 7.086903799836364,
+    "api_p50_ms": 0.0013530000160244526,
+    "api_p99_ms": 0.0071801200147092485,
+    "slo_target_ms": 250,
+    "slo_met": true,
+    "cache_hit_rate": 0.9917948717948718,
+    "partitions": [
+      122,
+      0,
+      139,
+      129
+    ],
+    "shard_sizes": {
+      "cache-0": 0,
+      "cache-1": 2,
+      "cache-2": 1
+    }
+  },
+  "consistent_hashing": {
+    "moved_with_ring": 0.2326,
+    "moved_with_mod_n": 0.7518
+  }
+}

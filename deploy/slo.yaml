@@ -1,0 +1,14 @@
+# Service level objectives for Christmas Eve
+service: live-win-probability
+slos:
+  - name: freshness            # a play's win probability is on the API within 2 s of the play feed
+    target: 99%
+    threshold_ms: 2000
+  - name: api-latency
+    target: 99%
+    threshold_ms: 250
+  - name: availability
+    target: 99.9%              # ≈ 4 minutes of error budget over a 3-hour game window… per month
+alerts:
+  - burn_rate: 14.4            # page if the monthly error budget would burn in 2 days
+    window: 1h
