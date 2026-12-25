@@ -78,6 +78,19 @@ play feed ──► event log (4 partitions, key = game_id) ──► scorer (co
 - The spread is the closing line. Live, you would use the line at kickoff, and in-game odds would be a stronger (and leakier) input.
 - There's no overtime-specific model.
 
+## What's next
+
+In order. Each one is finished when the line after "Done when" is true.
+
+- [ ] **Run the tests on every push** with GitHub Actions. *Done when* the badge is on this page and green.
+- [ ] **Swap the in-process parts for real ones.** The event log and cache are Python classes that stand in for Pub/Sub and Redis. *Done when* `docker compose up` replays a game through a real broker and a real Redis.
+- [ ] **Deploy it.** The Terraform is written and has never been applied. *Done when* there's a public URL, a note of what it costs a month, and one command that takes it down.
+- [ ] **Measure the SLOs on the deployed version.** The 7 ms a play is in-process, with no network in it. *Done when* the README shows both figures side by side against the targets in `deploy/slo.yaml`.
+- [ ] **Make `/metrics` something Prometheus can read.** It returns JSON today. *Done when* the burn-rate alert in `slo.yaml` fires in a test.
+- [ ] **Retrain without the test season in reach, on a schedule.** *Done when* a new model only replaces the old one if it wins on held-out games.
+- [ ] **Handle overtime.** There's no overtime model. *Done when* overtime plays are scored and checked separately.
+- [ ] Add a licence.
+
 ## Rebuild
 
 ```
